@@ -1,0 +1,8 @@
+# Tài liệu, ảnh và bản tham khảo không thuộc mã nguồn
+*.xlsx
+/*.jpg
+/*.jpeg
+/byd-vig-clone/
+/mau-lp-xe-o-to-001/
+/screenshots/
+*.log

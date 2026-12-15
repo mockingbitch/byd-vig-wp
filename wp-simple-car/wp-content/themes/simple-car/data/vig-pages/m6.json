@@ -1,0 +1,8 @@
+{
+ "slug": "byd-m6",
+ "title": "BYD M6: Giá 756 Triệu, MPV Điện 7 Chỗ – Lăn Bánh, Trả Góp",
+ "description": "BYD M6 MPV 7 chỗ thuần điện giá 756 triệu, lăn bánh TP.HCM khoảng 773 triệu, miễn trước bạ. Đi 420 km (NEDC), tiền sạc khoảng 54.000đ/100 km.",
+ "h1": "BYD M6",
+ "calc": "if($('dp-tragop')){var tg=function(){var g=+$('dtg-gia').value||0,p=Math.min(+$('dtg-vay').value||0,85)/100,t=(+$('dtg-nam').value||7)*12,r=(+$('dtg-ls').value||0)/1200,v=g*p;$('dtg-o-vay').textContent=f(v);$('dtg-o-thang').textContent=f(v/t+v*r);$('dtg-o-truoc').textContent=f(g-v+16694000);};['dtg-gia','dtg-vay','dtg-nam','dtg-ls'].forEach(function(i){$(i).addEventListener('input',tg)});tg();}\nif($('dp-chiphi')){var cp=function(){var km=+$('dcp-km').value||0,d=+$('dcp-dien').value||0,x=+$('dcp-xang').value||0,l=+$('dcp-l').value||0,ev=km/100*15.5*d,ice=km/100*l*x;$('dcp-o-ev').textContent=f(ev);$('dcp-o-ice').textContent=f(ice);$('dcp-o-save').textContent=f((ice-ev)*60);};['dcp-km','dcp-dien','dcp-xang','dcp-l'].forEach(function(i){$(i).addEventListener('input',cp)});cp();}",
+ "source": "https://bydvigbinhduong.vn/byd-m6/"
+}

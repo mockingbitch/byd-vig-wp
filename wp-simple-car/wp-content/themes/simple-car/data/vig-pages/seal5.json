@@ -1,0 +1,8 @@
+{
+ "slug": "seal-5",
+ "title": "BYD Seal 5 DM-i 2026: Giá 696 Triệu, Lăn Bánh & Trả Góp",
+ "description": "BYD Seal 5 DM-i sedan hạng C PHEV giá 696 triệu, lăn bánh TP.HCM ~782 triệu. Chạy điện 120 km, đi 1.200 km, 209 mã lực. Bảng trả góp, lái thử tại Đà Lạt.",
+ "h1": "BYD Seal 5",
+ "calc": "if($('dp-tragop')){var tg=function(){var g=+$('dtg-gia').value||0,p=Math.min(+$('dtg-vay').value||0,85)/100,t=(+$('dtg-nam').value||7)*12,r=(+$('dtg-ls').value||0)/1200,v=g*p;$('dtg-o-vay').textContent=f(v);$('dtg-o-thang').textContent=f(v/t+v*r);$('dtg-o-truoc').textContent=f(g-v+g*0.1+16380700);};['dtg-gia','dtg-vay','dtg-nam','dtg-ls'].forEach(function(i){$(i).addEventListener('input',tg)});tg();}\nif($('dp-chiphi')){var cp=function(){var km=+$('dcp-km').value||0,pc=Math.min(Math.max(+$('dcp-pct').value||0,0),100)/100,d=+$('dcp-dien').value||0,x=+$('dcp-xang').value||0,ev=km*pc/100*11*d+km*(1-pc)/100*3.8*x,ice=km/100*6.5*x;$('dcp-o-ev').textContent=f(ev);$('dcp-o-ice').textContent=f(ice);$('dcp-o-save').textContent=f((ice-ev)*60);};['dcp-km','dcp-pct','dcp-dien','dcp-xang'].forEach(function(i){$(i).addEventListener('input',cp)});cp();}",
+ "source": "https://bydvigbinhduong.vn/seal-5/"
+}

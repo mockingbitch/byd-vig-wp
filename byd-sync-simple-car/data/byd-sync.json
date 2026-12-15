@@ -1,0 +1,195 @@
+{
+  "meta": {
+    "source": "https://byd-xe.pages.dev/nhung/#price",
+    "synced_at": "2026-12-12",
+    "price_month": "12/2026",
+    "currency_unit": "triệu VNĐ",
+    "price_note": "Bảng giá tháng 12/2026 của hãng, có thể thay đổi. Bấm vào xe để xem chi tiết.",
+    "deal_note": "Ưu đãi và điều kiện theo chương trình BYD, xem chi tiết tại showroom.",
+    "loan_note": "Số liệu minh họa, lãi suất và điều kiện vay theo ngân hàng. Tư vấn viên sẽ báo con số chính xác.",
+    "img_base_remote": "https://byd-xe.pages.dev/img/"
+  },
+
+  "dealer": {
+    "name": "BYD VIG Đà Lạt",
+    "address": "92 Tự Phước, Trại Mát, Phường Xuân Trường - Đà Lạt, tỉnh Lâm Đồng",
+    "hotline": "0792947621",
+    "hotline_display": "0792 947 621",
+    "service_phone": "0767 008 668",
+    "website": "https://bydvigdalat.com.vn",
+    "map_query": "BYD Đà Lạt",
+    "logo": "vig.png",
+    "social": [
+      { "name": "Facebook", "url": "https://www.facebook.com/bydvigdalat", "color": "#1877f2", "icon": "fa-facebook" },
+      { "name": "TikTok", "url": "https://www.tiktok.com/@byd.lt", "color": "#111111", "icon": "fa-music" }
+    ]
+  },
+
+  "consultant": {
+    "id": "nhung",
+    "name": "Kim Nhung",
+    "phone": "0792947621",
+    "phone_display": "0792 947 621",
+    "photo": "sale-nhung.jpg",
+    "zalo": "https://zalo.me/0792947621"
+  },
+
+  "hero": {
+    "eyebrow": "BYD VIG Đà Lạt · Tháng 12 · 2026",
+    "title": "Bảng giá xe BYD",
+    "subtitle": "Trả trước từ 15% · Tặng sạc cầm tay + V2L",
+    "chips": ["Tặng sạc cầm tay + V2L", "Trả trước từ 15%", "Lái thử tận nhà"]
+  },
+
+  "groups": [
+    { "id": "all", "label": "Tất cả", "img": "car-sealion6.png" },
+    { "id": "ev", "label": "Xe điện", "img": "car-dolphin.png" },
+    { "id": "hy", "label": "Super Hybrid", "img": "car-sealion5.png" },
+    { "id": "mpv", "label": "MPV gia đình", "img": "car-m9.png" }
+  ],
+
+  "cars": [
+    {
+      "id": "dolphin", "name": "DOLPHIN", "type": "Xe điện", "group": "ev",
+      "img": "car-dolphin.png",
+      "price_min": 526, "price_max": 526, "price_label": "526 tr", "price_prefix": "",
+      "old_label": "Niêm yết 569 triệu",
+      "range": "435 km / sạc (NEDC)",
+      "down_payment": 79,
+      "badge": "GRAB 499",
+      "highlight": "Grab 499 triệu",
+      "extras": [
+        ["Hỗ trợ tiền mặt", "43 triệu"],
+        ["Ưu đãi Grab", "499 triệu"],
+        ["Chương trình", "120 ngày thần tốc đến 31/12"]
+      ],
+      "versions": [],
+      "test_drive": true
+    },
+    {
+      "id": "atto2", "name": "ATTO 2", "type": "Xe điện", "group": "ev",
+      "img": "car-atto2.png",
+      "price_min": 669, "price_max": 669, "price_label": "669 tr", "price_prefix": "",
+      "old_label": "Giá từ",
+      "range": "380 km / sạc (NEDC)",
+      "down_payment": 100,
+      "badge": "",
+      "highlight": "",
+      "extras": [["Kèm theo", "Bộ sạc cầm tay và V2L"]],
+      "versions": [],
+      "test_drive": false
+    },
+    {
+      "id": "seal5", "name": "SEAL 5", "type": "Super Hybrid", "group": "hy",
+      "img": "car-seal5.png",
+      "price_min": 696, "price_max": 696, "price_label": "696 tr", "price_prefix": "",
+      "old_label": "Giá từ",
+      "range": "1.200+ km tổng quãng đường",
+      "down_payment": 104,
+      "badge": "",
+      "highlight": "",
+      "extras": [],
+      "versions": [],
+      "test_drive": false
+    },
+    {
+      "id": "sealion5", "name": "SEALION 5", "type": "Super Hybrid · SUV", "group": "hy",
+      "img": "car-sealion5.png",
+      "price_min": 659, "price_max": 709, "price_label": "659 tr", "price_prefix": "từ",
+      "old_label": "Premium 709 triệu",
+      "range": "DM-i · Plug-in · V2L",
+      "down_payment": 99,
+      "badge": "",
+      "highlight": "",
+      "extras": [["Bản Premium", "709 triệu (đến hết tháng 12)"]],
+      "versions": ["ESSENTIAL 659", "PREMIUM 709"],
+      "test_drive": true
+    },
+    {
+      "id": "sealion6", "name": "SEALION 6", "type": "Super Hybrid · SUV", "group": "hy",
+      "img": "car-sealion6.png",
+      "price_min": 839, "price_max": 936, "price_label": "839–936 tr", "price_prefix": "",
+      "old_label": "Giá 839 – 936 triệu",
+      "range": "1.200+ km tổng quãng đường",
+      "down_payment": 126,
+      "badge": "",
+      "highlight": "",
+      "extras": [
+        ["Pin Blade", "18,3 kWh"],
+        ["Thuần điện", "92 km"],
+        ["Tăng tốc 0–100", "8,3 giây"],
+        ["Sạc nhanh DC", "18 kW"],
+        ["Sạc 30–80%", "35 phút"],
+        ["Màn hình xoay", "15,6 inch"]
+      ],
+      "versions": ["TIÊU CHUẨN 839", "PREMIUM 936"],
+      "test_drive": true
+    },
+    {
+      "id": "m6", "name": "M6", "type": "MPV gia đình", "group": "mpv",
+      "img": "car-m6.png",
+      "price_min": 756, "price_max": 756, "price_label": "756 tr", "price_prefix": "",
+      "old_label": "7 chỗ",
+      "range": "7 chỗ · 420 km / sạc (NEDC)",
+      "down_payment": 113,
+      "badge": "",
+      "highlight": "7 chỗ",
+      "extras": [],
+      "versions": [],
+      "test_drive": true
+    },
+    {
+      "id": "m9", "name": "M9", "type": "MPV cao cấp", "group": "mpv",
+      "img": "car-m9.png",
+      "price_min": 1999, "price_max": 2388, "price_label": "1,999–2,388 tỷ", "price_prefix": "",
+      "old_label": "Giá 1,999 – 2,388 tỷ",
+      "range": "DM-i · Plug-in Hybrid",
+      "down_payment": 300,
+      "badge": "",
+      "highlight": "",
+      "extras": [],
+      "versions": ["TỪ 1,999 TỶ", "CAO NHẤT 2,388 TỶ"],
+      "test_drive": false
+    }
+  ],
+
+  "features": [
+    { "title": "Trả trước từ 15%", "text": "Hỗ trợ vay ngân hàng, tư vấn viên báo con số chính xác cho từng xe." },
+    { "title": "Tặng sạc cầm tay + V2L", "text": "Theo chương trình ưu đãi tháng 12 của hãng." },
+    { "title": "Miễn lệ phí trước bạ", "text": "Áp dụng cho xe thuần điện theo quy định hiện hành." },
+    { "title": "Lái thử tận nơi", "text": "Lái thử tại sự kiện, tại showroom hoặc tại nhà." }
+  ],
+
+  "deals": [
+    { "car": "DOLPHIN · 120 NGÀY THẦN TỐC", "title": "Hỗ trợ tiền mặt", "text": "Kèm thảm sàn, sạc cầm tay và V2L. Đến hết 31/12.", "value": "43", "unit": "TRIỆU", "featured": true },
+    { "car": "DOLPHIN · ƯU ĐÃI GRAB", "title": "Giá dành cho tài xế Grab", "text": "Giá niêm yết 569 triệu.", "value": "499", "unit": "TRIỆU", "featured": false },
+    { "car": "SEALION 6 DM-i", "title": "Đặc quyền Sealion 6", "text": "Theo chương trình của hãng, xem điều kiện tại showroom.", "value": "69,5", "unit": "TRIỆU", "featured": false },
+    { "car": "XE THUẦN ĐIỆN", "title": "Miễn lệ phí trước bạ", "text": "Áp dụng cho xe thuần điện theo quy định hiện hành.", "value": "15%", "unit": "TRẢ TRƯỚC TỪ", "featured": false }
+  ],
+
+  "loan": {
+    "default_car": "sealion5",
+    "down_pct": 20,
+    "down_pct_min": 15,
+    "down_pct_max": 60,
+    "terms_years": [3, 5, 7],
+    "default_term": 7,
+    "rate_pct_year": 8.5,
+    "method": "annuity"
+  },
+
+  "test_drive": {
+    "event": {
+      "date": "2026-12-12",
+      "start": "08:00",
+      "end": "12:00",
+      "label": "12/12",
+      "weekday": "Thứ Bảy",
+      "time_label": "08h – 12h",
+      "venue": "Roaster House",
+      "address": "04 Nguyễn Công Trứ, Đức Trọng"
+    },
+    "modes": ["Tại sự kiện 12/12", "Tại showroom", "Lái thử tại nhà"],
+    "cars": ["dolphin", "sealion5", "sealion6", "m6"]
+  }
+}

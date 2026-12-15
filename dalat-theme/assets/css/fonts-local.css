@@ -1,0 +1,50 @@
+/* Font tự host (woff2) — thay Google Fonts.
+   Đã GỘP subset latin + latin-ext + vietnamese thành 1 file cho mỗi weight (pyftsubset/harfbuzz)
+   → mỗi weight chỉ 1 request (trước đây 2–3 file/weight theo unicode-range).
+   Không cần unicode-range vì mỗi file đã phủ đủ glyph cần dùng. */
+
+/* Be Vietnam Pro — mọi chữ (400/500/600/700/800) */
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/bvp-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/bvp-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/bvp-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/bvp-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('../fonts/bvp-800.woff2') format('woff2');
+}
+
+/* Playfair Display — chỉ H1/H2. Font variable: 1 file phủ cả weight 600–800. */
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url('../fonts/playfair.woff2') format('woff2');
+}

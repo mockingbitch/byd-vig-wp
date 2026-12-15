@@ -1,0 +1,66 @@
+/* ==========================================================================
+   DESIGN TOKENS — BYD VIG Đà Lạt
+   Nguồn sự thật cho type scale, màu, spacing, bo góc, shadow.
+   Quy tắc: KHÔNG hard-code giá trị trong các file khác; dùng var(--token).
+   ========================================================================== */
+:root {
+  /* --- Type scale: ĐÚNG 7 cỡ (12/14/16/20/28/40/56) --- */
+  --fs-12: 0.75rem;   /* 12 — chỉ cho nhãn IN HOA có letter-spacing */
+  --fs-14: 0.875rem;  /* 14 — chữ phụ, meta */
+  --fs-16: 1rem;      /* 16 — body tối thiểu */
+  --fs-20: 1.25rem;   /* 20 — lead, giá, H5/H6 */
+  --fs-28: clamp(1.5rem, 1.1rem + 1.6vw, 1.75rem);   /* H3/H4 */
+  --fs-40: clamp(1.9rem, 1.3rem + 2.6vw, 2.5rem);    /* H2 */
+  --fs-56: clamp(2.3rem, 1.4rem + 3.8vw, 3.5rem);    /* H1 */
+
+  /* --- Font family --- */
+  --ff-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --ff-head: "Playfair Display", Georgia, "Times New Roman", serif; /* CHỈ H1, H2 */
+
+  /* --- Line-height --- */
+  --lh-body: 1.6;
+  --lh-head: 1.2;
+
+  /* --- Màu --- */
+  --c-bg: #F4EEE3;        /* kem */
+  --c-bg-2: #FBF8F1;      /* trắng ngà (section xen kẽ) */
+  --c-surface: #FFFFFF;   /* mặt thẻ */
+  --c-ink: #211A12;       /* chữ chính (≈13:1 trên kem) */
+  --c-ink-2: #5A5346;     /* chữ phụ (≥4.5:1 trên kem) */
+  --c-brand: #2E4A38;     /* xanh rêu */
+  --c-brand-ink: #24382B; /* xanh rêu đậm cho chữ */
+  --c-cta: #A83B22;       /* đỏ gạch — nền CTA chính (white text ≥4.5:1) */
+  --c-cta-hover: #8F3019;
+  --c-price: #A83B22;     /* đỏ dùng làm CHỮ giá (skin tối sẽ đổi sáng hơn) */
+  --c-accent: #846018;    /* vàng đậm — text/icon điểm nhấn (≥4.5:1 trên kem, white-on-it ≥4.5:1) */
+  --c-accent-soft: #F2D98A; /* nền badge (dùng với chữ --c-ink) */
+  --c-line: #E4DAC9;      /* đường kẻ */
+  --c-line-ui: #827A68;   /* viền của THÀNH PHẦN BẤM/NHẬP được: ≥3:1 trên kem/ngà/trắng (WCAG 1.4.11) */
+  --c-ink-on-dark: #F6F1E7;
+  --c-ink-2-on-dark: #CFC6B4; /* ≥4.5:1 trên nền tối brand */
+
+  /* --- Bo góc: ĐÚNG 3 mức --- */
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-pill: 999px;
+
+  /* --- Spacing: thang 4px --- */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-6: 24px; --sp-8: 32px; --sp-12: 48px; --sp-16: 64px; --sp-24: 96px;
+
+  /* Padding dọc giữa các section */
+  --sec-pad: var(--sp-24);      /* 96 desktop */
+
+  /* --- Shadow: tối đa 2 mức, mềm --- */
+  --sh-1: 0 1px 2px rgba(33, 26, 18, .06), 0 2px 8px rgba(33, 26, 18, .06);
+  --sh-2: 0 8px 24px rgba(33, 26, 18, .10), 0 2px 6px rgba(33, 26, 18, .06);
+
+  /* --- Layout --- */
+  --container: 1200px;
+  --gutter: var(--sp-6);        /* 24 */
+  --tap: 44px;                  /* vùng bấm mobile tối thiểu */
+}
+
+@media (max-width: 640px) {
+  :root { --sec-pad: var(--sp-16); } /* 64 mobile */
+}
