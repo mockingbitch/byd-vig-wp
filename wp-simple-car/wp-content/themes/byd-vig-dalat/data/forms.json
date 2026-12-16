@@ -1,0 +1,214 @@
+{
+ "1247-1": {
+  "us_form_1_text_1": {
+   "label": "Khách hàng",
+   "required": true,
+   "file": false
+  },
+  "us_form_1_text_2": {
+   "label": "Liên hệ",
+   "required": true,
+   "file": false
+  },
+  "us_form_1_select_1": {
+   "label": "Tỉnh/ Thành phố",
+   "required": false,
+   "file": false
+  },
+  "us_form_1_select_2": {
+   "label": "Dòng xe đăng ký lái thử",
+   "required": false,
+   "file": false
+  },
+  "us_form_1_date_1": {
+   "label": "Ngày lái thử",
+   "required": false,
+   "file": false
+  },
+  "us_form_1_select_3": {
+   "label": "Thời gian",
+   "required": false,
+   "file": false
+  }
+ },
+ "842-1": {
+  "us_form_1_text_1": {
+   "label": "Khách hàng",
+   "required": true,
+   "file": false
+  },
+  "us_form_1_text_2": {
+   "label": "Liên hệ",
+   "required": true,
+   "file": false
+  },
+  "us_form_1_text_3": {
+   "label": "Tỉnh/ Thành phố",
+   "required": true,
+   "file": false
+  },
+  "us_form_1_select_1": {
+   "label": "Dòng xe đang quan tâm",
+   "required": false,
+   "file": false
+  },
+  "us_form_1_date_1": {
+   "label": "Ngày lái thử",
+   "required": false,
+   "file": false
+  },
+  "us_form_1_select_2": {
+   "label": "Thời gian lái thử",
+   "required": false,
+   "file": false
+  },
+  "us_form_1_textarea_1": {
+   "label": "Lời nhắn kèm",
+   "required": false,
+   "file": false
+  }
+ },
+ "843-1": {
+  "us_form_1_text_1": {
+   "label": "Khách hàng",
+   "required": true,
+   "file": false
+  },
+  "us_form_1_text_2": {
+   "label": "Liên hệ",
+   "required": true,
+   "file": false
+  },
+  "us_form_1_text_3": {
+   "label": "Tỉnh/ Thành phố",
+   "required": true,
+   "file": false
+  },
+  "us_form_1_select_1": {
+   "label": "Dòng xe đang quan tâm",
+   "required": false,
+   "file": false
+  },
+  "us_form_1_select_2": {
+   "label": "Mức vay mong muốn",
+   "required": false,
+   "file": false
+  },
+  "us_form_1_select_3": {
+   "label": "Nguồn thu nhập",
+   "required": false,
+   "file": false
+  },
+  "us_form_1_textarea_1": {
+   "label": "Lời nhắn kèm",
+   "required": false,
+   "file": false
+  }
+ },
+ "1234-1": {
+  "us_form_1_text_1": {
+   "label": "Khách hàng",
+   "required": true,
+   "file": false
+  },
+  "us_form_1_text_2": {
+   "label": "Liên hệ",
+   "required": true,
+   "file": false
+  },
+  "us_form_1_select_1": {
+   "label": "Tỉnh/ Thành phố",
+   "required": false,
+   "file": false
+  },
+  "us_form_1_select_2": {
+   "label": "Tùy chọn liên hệ",
+   "required": false,
+   "file": false
+  },
+  "us_form_1_select_3": {
+   "label": "Nhu cầu của Bạn",
+   "required": false,
+   "file": false
+  },
+  "us_form_1_select_4": {
+   "label": "Dòng xe đang quan tâm",
+   "required": false,
+   "file": false
+  }
+ },
+ "30-1": {
+  "us_form_1_text_1": {
+   "label": "Khách hàng",
+   "required": true,
+   "file": false
+  },
+  "us_form_1_text_2": {
+   "label": "Liên hệ",
+   "required": true,
+   "file": false
+  },
+  "us_form_1_select_1": {
+   "label": "Tỉnh/ Thành phố",
+   "required": false,
+   "file": false
+  },
+  "us_form_1_select_2": {
+   "label": "Tùy chọn liên hệ",
+   "required": false,
+   "file": false
+  },
+  "us_form_1_select_3": {
+   "label": "Nhu cầu của Bạn",
+   "required": false,
+   "file": false
+  },
+  "us_form_1_select_4": {
+   "label": "Dòng xe đang quan tâm",
+   "required": false,
+   "file": false
+  },
+  "us_form_1_textarea_1": {
+   "label": "Lời nhắn kèm",
+   "required": false,
+   "file": false
+  },
+  "us_form_1_agreement_1": {
+   "label": "us_form_1_agreement_1",
+   "required": true,
+   "file": false
+  }
+ },
+ "1386-1": {
+  "us_form_1_text_1": {
+   "label": "Họ & Tên",
+   "required": true,
+   "file": false
+  },
+  "us_form_1_text_2": {
+   "label": "Số điện thoại/ Zalo",
+   "required": true,
+   "file": false
+  },
+  "us_form_1_email_1": {
+   "label": "Email",
+   "required": false,
+   "file": false
+  },
+  "us_form_1_text_3": {
+   "label": "Địa chỉ",
+   "required": false,
+   "file": false
+  },
+  "us_form_1_select_1": {
+   "label": "Chọn vị trí",
+   "required": false,
+   "file": false
+  },
+  "us_form_1_file_1": {
+   "label": "Đính kèm CV",
+   "required": false,
+   "file": true
+  }
+ }
+}

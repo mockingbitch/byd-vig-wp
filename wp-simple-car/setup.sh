@@ -1,5 +1,5 @@
 #!/bin/sh
-# Auto-install WordPress and activate the Simple Car theme.
+# Auto-install WordPress and activate the BYD VIG Đà Lạt theme.
 # Runs inside the wordpress:cli container (user www-data / 33).
 set -e
 
@@ -29,8 +29,8 @@ else
     --skip-email
 fi
 
-echo "🎨 Kích hoạt theme simple-car..."
-wp theme activate simple-car
+echo "🎨 Kích hoạt theme byd-vig-dalat..."
+wp theme activate byd-vig-dalat
 
 echo "🔗 Thiết lập permalink..."
 wp rewrite structure '/%postname%/' --hard || true

@@ -34,6 +34,7 @@ services:
     volumes:
       - wp_data:/var/www/html
       - ./wp-content/themes/simple-car:/var/www/html/wp-content/themes/simple-car
+      - ./wp-content/themes/byd-vig-dalat:/var/www/html/wp-content/themes/byd-vig-dalat
 
   # One-shot: installs WordPress and activates the Simple Car theme automatically.
   wpcli:
@@ -53,6 +54,7 @@ services:
     volumes:
       - wp_data:/var/www/html
       - ./wp-content/themes/simple-car:/var/www/html/wp-content/themes/simple-car
+      - ./wp-content/themes/byd-vig-dalat:/var/www/html/wp-content/themes/byd-vig-dalat
       - ./setup.sh:/setup.sh:ro
     entrypoint: ["sh", "/setup.sh"]
 
