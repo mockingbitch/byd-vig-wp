@@ -2,7 +2,7 @@
 /**
  * Giá xe.
  *
- * Các trang trong pages/ ghi sẵn giá gốc. Khi giá được đổi ở wp-admin > Cài đặt BYD, mọi con số
+ * Các trang trong pages/ ghi sẵn giá gốc. Khi giá được đổi ở wp-admin > Sản phẩm, mọi con số
  * suy ra từ giá (lăn bánh, trả góp, "756 triệu"...) được tính lại từ cùng một công thức: tính một
  * lần với giá gốc để biết cần tìm chuỗi nào, một lần với giá mới để biết thay bằng gì.
  */
@@ -10,8 +10,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const BYD_DL_PHI_HCM  = 14000000 + 340000 + 1560000; // Biển số + đăng kiểm + đường bộ 12 tháng.
-const BYD_DL_PHI_TINH = 140000 + 340000 + 1560000;
+// Biển số + đăng kiểm + đường bộ 12 tháng. Biển số theo Thông tư 155/2025/TT-BTC: Lâm Đồng khu vực II, TP.HCM khu vực I.
+const BYD_DL_PHI_LAM_DONG = 140000 + 340000 + 1560000;
+const BYD_DL_PHI_HCM      = 14000000 + 340000 + 1560000;
 const BYD_DL_LAI_THANG = 0.08 / 12; // Bảng trả góp trên trang: 8%/năm, 7 năm, dư nợ giảm dần.
 
 /**
@@ -68,8 +69,8 @@ function byd_dl_gon( $n, $don_vi = true ) {
 	return $s . ( $don_vi ? ( $ty ? ' tỷ' : ' triệu' ) : '' );
 }
 
-/** Lăn bánh = giá + trước bạ (tính trên giá niêm yết) + phí cố định. */
-function byd_dl_on_road( $slug, $gia, $niem_yet, $phi = BYD_DL_PHI_HCM ) {
+/** Lăn bánh = giá + trước bạ (tính trên giá niêm yết) + phí cố định. Mặc định đăng ký tại Lâm Đồng. */
+function byd_dl_on_road( $slug, $gia, $niem_yet, $phi = BYD_DL_PHI_LAM_DONG ) {
 	$xe = byd_dl_cars()[ $slug ];
 	return isset( $xe['tnds'] ) ? (int) round( $gia + $niem_yet * $xe['truoc_ba'] ) + $phi + $xe['tnds'] : 0;
 }
@@ -115,13 +116,13 @@ function byd_dl_price_strings( $slug, $gia ) {
 		if ( ! isset( $xe['tnds'] ) ) {
 			continue;
 		}
-		$hcm  = byd_dl_on_road( $slug, $g, $ny );
-		$tinh = byd_dl_on_road( $slug, $g, $ny, BYD_DL_PHI_TINH );
+		$ld  = byd_dl_on_road( $slug, $g, $ny );
+		$hcm = byd_dl_on_road( $slug, $g, $ny, BYD_DL_PHI_HCM );
 		if ( $xe['truoc_ba'] ) {
 			$s[] = byd_dl_so( round( $ny * $xe['truoc_ba'] ) );
-			$s[] = '~' . byd_dl_trieu( $hcm - $g, 1 ) . ' triệu';
+			$s[] = '~' . byd_dl_trieu( $ld - $g, 1 ) . ' triệu';
 		}
-		foreach ( array( $hcm, $tinh ) as $v ) {
+		foreach ( array( $ld, $hcm ) as $v ) {
 			$s[] = byd_dl_so( $v );
 			// Trang gốc chỗ làm tròn lên, chỗ bỏ phần lẻ.
 			$s[] = $v >= 1e9 ? byd_dl_gon( round( $v, -6 ) ) : floor( $v / 1e6 ) . ' triệu';
@@ -129,7 +130,7 @@ function byd_dl_price_strings( $slug, $gia ) {
 		}
 		foreach ( array( 0.8, 0.7, 0.5 ) as $ty_le ) {
 			$vay   = $g * $ty_le;
-			$truoc = $hcm - $vay;
+			$truoc = $ld - $vay;
 			$goc   = $vay / 84;
 			$dau   = $goc + $vay * BYD_DL_LAI_THANG;
 			$s[]   = byd_dl_trieu( $vay, 1 ) . ' triệu';
@@ -147,10 +148,10 @@ function byd_dl_price_strings( $slug, $gia ) {
 	return $s;
 }
 
-/** Bảng thay thế cho trang của một xe; rỗng nếu giá chưa đổi. */
-function byd_dl_price_map( $slug ) {
-	$cu  = byd_dl_car_prices( $slug, true );
-	$moi = byd_dl_car_prices( $slug );
+/** Bảng thay thế các con số của một xe, từ giá gốc sang giá hiện hành hoặc giữa hai mức giá cho trước. */
+function byd_dl_price_map( $slug, $cu = null, $moi = null ) {
+	$cu  = $cu ?? byd_dl_car_prices( $slug, true );
+	$moi = $moi ?? byd_dl_car_prices( $slug );
 	if ( $cu === $moi ) {
 		return array();
 	}

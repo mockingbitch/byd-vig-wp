@@ -1,5 +1,5 @@
 <?php
-/** Nhận form (lái thử, báo giá, trả góp, liên hệ, tuyển dụng) và lưu vào wp-admin > Khách gửi form. */
+/** Nhận form (lái thử, báo giá, trả góp, liên hệ, tuyển dụng) và lưu vào wp-admin > Yêu cầu khách (inc/leads.php). */
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
@@ -13,15 +13,18 @@ add_action(
 			'byd_lead',
 			array(
 				'labels'          => array(
-					'name'          => 'Khách gửi form',
-					'singular_name' => 'Khách gửi form',
-					'edit_item'     => 'Chi tiết',
-					'not_found'     => 'Chưa có ai gửi form.',
+					'name'               => 'Yêu cầu khách',
+					'singular_name'      => 'Yêu cầu khách',
+					'all_items'          => 'Tất cả yêu cầu',
+					'edit_item'          => 'Chi tiết yêu cầu',
+					'search_items'       => 'Tìm tên hoặc số điện thoại',
+					'not_found'          => 'Chưa có yêu cầu nào.',
+					'not_found_in_trash' => 'Thùng rác trống.',
 				),
 				'public'          => false,
 				'show_ui'         => true,
 				'menu_icon'       => 'dashicons-email-alt',
-				'menu_position'   => 3,
+				'menu_position'   => 4,
 				'supports'        => array( 'title' ),
 				'capability_type' => 'page',
 				'capabilities'    => array( 'create_posts' => 'do_not_allow' ),
@@ -91,7 +94,10 @@ function byd_dl_handle_form() {
 	if ( ! $id || is_wp_error( $id ) ) {
 		wp_send_json_error( 'Chưa gửi được. Vui lòng thử lại hoặc gọi hotline.' );
 	}
+	$loai = byd_lead_type_of_form( $key );
 	update_post_meta( $id, '_byd_rows', wp_slash( $rows ) );
+	update_post_meta( $id, '_byd_loai', $loai );
+	update_post_meta( $id, '_byd_tinh_trang', 'moi' );
 	if ( $file ) {
 		$saved = byd_dl_store_cv( $file );
 		if ( ! $saved ) {
@@ -102,13 +108,16 @@ function byd_dl_handle_form() {
 		update_post_meta( $id, '_byd_cv_name', sanitize_file_name( $file['name'] ) );
 	}
 
-	$to = byd_dl_config()['email_nhan_form'];
+	$c  = byd_dl_config();
+	$to = 'tuyen-dung' === $loai && '' !== $c['email_nhan_cv'] ? $c['email_nhan_cv'] : $c['email_nhan_form'];
 	if ( is_email( $to ) ) {
 		$body = '';
 		foreach ( $rows as $k => $v ) {
 			$body .= $k . ': ' . $v . "\n";
 		}
-		wp_mail( $to, 'Khách gửi form từ website BYD VIG Đà Lạt', $body );
+		$body .= $file ? "Có gửi kèm CV, tải trong trang quản trị.\n" : '';
+		$body .= "\nXem chi tiết: " . admin_url( 'post.php?action=edit&post=' . $id );
+		wp_mail( $to, byd_lead_types()[ $loai ] . ': ' . str_replace( array( "\r", "\n" ), ' ', (string) ( $names[0] ?? '' ) ), $body );
 	}
 	wp_send_json_success( 'Cảm ơn bạn! Thông tin đã được gửi. Chúng tôi sẽ liên hệ lại sớm nhất.' );
 	// phpcs:enable
@@ -169,29 +178,5 @@ add_action(
 		if ( 'byd_lead' === get_post_type( $id ) && '' !== $name ) {
 			wp_delete_file( byd_dl_cv_dir() . '/' . $name );
 		}
-	}
-);
-
-add_action(
-	'add_meta_boxes_byd_lead',
-	function () {
-		add_meta_box(
-			'byd_lead_rows',
-			'Nội dung khách gửi',
-			function ( $post ) {
-				echo '<table class="widefat striped">';
-				foreach ( (array) get_post_meta( $post->ID, '_byd_rows', true ) as $k => $v ) {
-					echo '<tr><th style="width:220px">' . esc_html( $k ) . '</th><td>' . nl2br( esc_html( $v ) ) . '</td></tr>';
-				}
-				if ( get_post_meta( $post->ID, '_byd_cv', true ) ) {
-					$url = wp_nonce_url( admin_url( 'admin-post.php?action=byd_dl_cv&lead=' . $post->ID ), 'byd_dl_cv_' . $post->ID );
-					echo '<tr><th>CV</th><td><a href="' . esc_url( $url ) . '">Tải ' . esc_html( get_post_meta( $post->ID, '_byd_cv_name', true ) ) . '</a></td></tr>';
-				}
-				echo '</table>';
-			},
-			'byd_lead',
-			'normal',
-			'high'
-		);
 	}
 );

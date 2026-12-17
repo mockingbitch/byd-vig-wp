@@ -15,7 +15,7 @@ function byd_dl_config() {
 		$c = require get_template_directory() . '/config.php';
 
 		// Giá trị nhập ở wp-admin > Cài đặt BYD được ưu tiên hơn config.php.
-		$c['mac_dinh'] = array( 'dia_chi' => $c['dia_chi'], 'email_nhan_form' => $c['email_nhan_form'] ) + $c['lien_he'];
+		$c['mac_dinh'] = array( 'dia_chi' => $c['dia_chi'], 'email_nhan_form' => $c['email_nhan_form'], 'email_nhan_cv' => $c['email_nhan_cv'] ) + $c['lien_he'];
 		$luu           = byd_dl_saved();
 		foreach ( $luu['chung'] ?? array() as $k => $v ) {
 			if ( isset( $c['lien_he'][ $k ] ) ) {
@@ -78,16 +78,31 @@ function byd_dl_path() {
 	return trim( rawurldecode( $path ), '/' );
 }
 
-function byd_dl_output( $slug, $status ) {
-	$html = file_get_contents( get_template_directory() . '/pages/' . $slug . '.html' ); // phpcs:ignore
+/** Bỏ tên miền của chính website khỏi liên kết và ảnh trong nội dung. */
+function byd_dl_bo_ten_mien( $html ) {
+	$goc = array_unique( array( untrailingslashit( home_url() ), untrailingslashit( site_url() ), untrailingslashit( (string) get_option( 'home' ) ) ) );
+	foreach ( $goc as $g ) {
+		$html = preg_replace( '#(["\'(,\s])' . preg_quote( $g, '#' ) . '(?=/)#', '$1', $html );
+		$html = str_replace( '"' . $g . '"', '"/"', $html );
+	}
+	return $html;
+}
+
+/** Gửi HTML hoàn chỉnh của một trang. */
+function byd_dl_send( $html, $status ) {
 	status_header( $status );
 	if ( 404 === $status ) {
 		nocache_headers();
 	}
 	header( 'Content-Type: text/html; charset=UTF-8' );
-	$html = byd_dl_apply_prices( $html, $slug );
-	echo strtr( $html, byd_dl_tokens() ); // phpcs:ignore -- HTML tĩnh của theme.
+	echo strtr( $html, byd_dl_tokens() ); // phpcs:ignore -- HTML của theme và nội dung do người quản trị soạn.
 	exit;
+}
+
+function byd_dl_output( $slug, $status ) {
+	$html = file_get_contents( get_template_directory() . '/pages/' . $slug . '.html' ); // phpcs:ignore
+	$html = byd_xe_apply( byd_dl_apply_prices( $html, $slug ), $slug );
+	byd_dl_send( byd_tin_fill_grids( byd_xe_cards( $html ) ), $status );
 }
 
 // Trang do theme phục vụ không nằm trong CSDL, nên chặn WordPress tự đoán và chuyển hướng URL.
@@ -96,7 +111,15 @@ add_filter( 'redirect_canonical', '__return_false' );
 add_action(
 	'template_redirect',
 	function () {
-		if ( is_feed() || is_robots() || is_favicon() || is_preview() ) {
+		if ( is_feed() || is_robots() || is_favicon() ) {
+			return;
+		}
+		if ( is_preview() ) {
+			$bai = byd_tin_current();
+			if ( $bai ) {
+				nocache_headers();
+				byd_tin_output( $bai );
+			}
 			return;
 		}
 		$path = byd_dl_path();
@@ -121,6 +144,16 @@ add_action(
 			}
 			byd_dl_output( $path, 200 );
 		}
+		$bai = byd_tin_current();
+		if ( $bai ) {
+			if ( byd_dl_path() !== $bai->post_name || '/' !== substr( (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_PATH ), -1 ) ) { // phpcs:ignore
+				$q = (string) wp_parse_url( wp_unslash( $_SERVER['REQUEST_URI'] ), PHP_URL_QUERY ); // phpcs:ignore
+				wp_safe_redirect( byd_tin_url( $bai ) . ( '' !== $q ? '?' . $q : '' ), 301 );
+				exit;
+			}
+			byd_tin_output( $bai );
+		}
+		wp_old_slug_redirect(); // Bài đã đổi đường dẫn.
 		byd_dl_output( '404', 404 );
 	},
 	0

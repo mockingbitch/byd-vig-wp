@@ -12,6 +12,7 @@ return array(
 
 	// Email nhận thông báo khi có khách gửi form. Để trống = không gửi, chỉ lưu trong wp-admin.
 	'email_nhan_form' => '',
+	'email_nhan_cv'   => '', // Riêng cho hồ sơ ứng tuyển. Để trống = dùng email ở trên.
 
 	'lien_he' => array(
 		'kinh_doanh'   => '0767 008 668', // Cũng là số Zalo, SMS và nút gọi nhanh.

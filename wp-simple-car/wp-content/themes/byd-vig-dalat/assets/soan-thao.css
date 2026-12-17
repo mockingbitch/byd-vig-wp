@@ -1,0 +1,6 @@
+/* Khung soạn thảo trong wp-admin. */
+body { font-family: Montserrat, Arial, sans-serif; font-size: 16px; line-height: 1.6; max-width: 860px; margin: 12px auto; padding: 0 12px; color: #222; }
+img { max-width: 100%; height: auto; }
+table { border-collapse: collapse; width: 100%; }
+td, th { border: 1px solid #ccc; padding: 6px 8px; }
+h2 { font-size: 24px; } h3 { font-size: 20px; }
