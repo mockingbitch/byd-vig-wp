@@ -1,11 +1,6 @@
-# Simple Car — WordPress local
+# BYD VIG Đà Lạt — WordPress
 
-Nguồn WordPress chạy local (Docker) tái hiện giao diện mẫu **`mau-lp-xe-o-to-001`**
-(landing page showroom ô tô) bằng một **theme WordPress thuần** tên `simple-car` —
-không phụ thuộc Elementor hay plugin trả phí.
-
-## Yêu cầu
-- Docker + Docker Compose (đã kiểm tra: Docker 29.x, Compose v5.x)
+Website BYD VIG Đà Lạt chạy bằng WordPress trong Docker, theme `byd-vig-dalat`.
 
 ## Chạy
 
@@ -14,59 +9,29 @@ cd wp-simple-car
 docker compose up -d
 ```
 
-Lần đầu Docker sẽ tải image (~vài phút). Container `wpcli` sẽ **tự động**:
-cài WordPress, kích hoạt theme `simple-car`, tạo menu và thiết lập permalink.
+Lần đầu, container `wpcli` tự cài WordPress và bật theme. Xem quá trình: `docker compose logs -f wpcli`.
 
-Xem log quá trình cài đặt:
-
-```bash
-docker compose logs -f wpcli
-```
-
-Khi thấy dòng `✅ HOÀN TẤT!` là xong.
-
-## Truy cập
-| | |
-|---|---|
-| Trang chủ | http://localhost:8080 |
-| Quản trị  | http://localhost:8080/wp-admin |
-| Tài khoản | `admin` / `admin123` |
-
-> Nếu mở trang chủ mà chưa thấy giao diện, chờ `wpcli` chạy xong rồi tải lại,
-> hoặc chạy lại bước cài đặt: `docker compose run --rm wpcli`.
-
-## Dừng / xoá
+- Trang chủ: http://localhost:8080
+- Quản trị: http://localhost:8080/wp-admin
+- Tài khoản khởi tạo nằm trong `setup.sh`. Đổi mật khẩu trước khi đưa trang ra ngoài.
 
 ```bash
-docker compose down          # dừng, giữ dữ liệu
-docker compose down -v       # dừng và xoá sạch DB + WordPress (cài lại từ đầu)
+docker compose down      # dừng, giữ dữ liệu
+docker compose down -v   # dừng và xóa sạch CSDL + WordPress
 ```
 
-## Cấu trúc
+## Cấu trúc theme
 
 ```
-wp-simple-car/
-├── docker-compose.yml          # WordPress + MySQL + wp-cli (tự cài)
-├── setup.sh                    # script tự cài đặt & kích hoạt theme
-└── wp-content/themes/simple-car/
-    ├── style.css               # header theme + toàn bộ CSS giao diện
-    ├── functions.php           # enqueue, menu, xử lý form liên hệ
-    ├── header.php / footer.php
-    ├── front-page.php          # landing page (hero, hãng xe, dòng xe, giá, ...)
-    ├── index.php               # fallback
-    └── assets/                 # images, fonts, css (Font Awesome), js
+wp-content/themes/byd-vig-dalat/
+├── config.php       # giá trị ban đầu của hotline, địa chỉ, email, mạng xã hội
+├── pages/           # nội dung từng trang (HTML), tên tệp là đường dẫn của trang
+├── data/            # chuyển hướng 301 và danh sách trường của form
+├── inc/render.php   # định tuyến, thay thẻ {{...}} trong pages/
+├── inc/settings.php # trang wp-admin > Cài đặt BYD (liên hệ, giá xe)
+├── inc/prices.php   # giá gốc từng xe, công thức lăn bánh và trả góp
+├── inc/forms.php    # nhận form, lưu vào wp-admin > Khách gửi form
+└── assets/          # CSS, JS, font, ảnh, video
 ```
 
-## Ghi chú
-- Theme nằm ở host (`wp-content/themes/simple-car`) và được **mount** vào container,
-  nên sửa code thấy ngay khi tải lại trang.
-- Các khối **hero / ưu điểm / footer** trong bản gốc dùng ảnh nền (`care.jpg`,
-  `care-1.jpg`, `care-2.jpg`) **không có** trong assets đã tải về, nên được thay
-  bằng **nền tối gradient** giữ đúng cảm giác (chữ trắng, shape divider tam giác).
-  Muốn dùng ảnh nền thật: bỏ ảnh vào `assets/images/` và chỉnh `background` trong
-  `.hero`, `.features`, `.site-footer` (file `style.css`).
-- Form **"Đăng ký chạy thử"** hoạt động thật: lưu lead vào option `simple_car_leads`.
-  Xem nhanh dữ liệu đã nhận:
-  ```bash
-  docker compose run --rm --entrypoint wp wpcli option get simple_car_leads --format=json
-  ```
+Theme được mount vào container nên sửa tệp xong chỉ cần tải lại trang.

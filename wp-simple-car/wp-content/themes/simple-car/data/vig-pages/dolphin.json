@@ -1,8 +1,0 @@
-{
- "slug": "byd-dolphin",
- "title": "BYD Dolphin 2026: Giá Lăn Bánh & Ưu Đãi Tại Bình Dương",
- "description": "BYD Dolphin 2026 giá từ 499 triệu, pin Blade, tầm hoạt động 435km NEDC. Xem thông số, hình ảnh, ưu đãi và đăng ký lái thử BYD Dolphin tại {{DEALER}}.",
- "h1": "BYD DOLPHIN",
- "calc": "if($('dp-tragop')){var tg=function(){var g=+$('dtg-gia').value||0,p=Math.min(+$('dtg-vay').value||0,85)/100,t=(+$('dtg-nam').value||7)*12,r=(+$('dtg-ls').value||0)/1200,v=g*p;$('dtg-o-vay').textContent=f(v);$('dtg-o-thang').textContent=f(v/t+v*r);$('dtg-o-truoc').textContent=f(g-v+16337000);};['dtg-gia','dtg-vay','dtg-nam','dtg-ls'].forEach(function(i){$(i).addEventListener('input',tg)});tg();}\nif($('dp-chiphi')){var cp=function(){var km=+$('dcp-km').value||0,d=+$('dcp-dien').value||0,x=+$('dcp-xang').value||0,l=+$('dcp-l').value||0,ev=km/100*13.5*d,ice=km/100*l*x;$('dcp-o-ev').textContent=f(ev);$('dcp-o-ice').textContent=f(ice);$('dcp-o-save').textContent=f((ice-ev)*60);};['dcp-km','dcp-dien','dcp-xang','dcp-l'].forEach(function(i){$(i).addEventListener('input',cp)});cp();}",
- "source": "https://bydvigbinhduong.vn/byd-dolphin/"
-}
