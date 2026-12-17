@@ -4,12 +4,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+function byd_dl_saved() {
+	$o = get_option( 'byd_dl_settings', array() );
+	return is_array( $o ) ? $o : array();
+}
+
 function byd_dl_config() {
 	static $c = null;
 	if ( null === $c ) {
-		$c            = require get_template_directory() . '/config.php';
-		$goc          = $c['lien_he']['goc'];
-		$c['lien_he'] = array_merge( $goc, $c['lien_he'][ $c['bo_lien_he'] ] ?? array() );
+		$c = require get_template_directory() . '/config.php';
+
+		// Giá trị nhập ở wp-admin > Cài đặt BYD được ưu tiên hơn config.php.
+		$c['mac_dinh'] = array( 'dia_chi' => $c['dia_chi'], 'email_nhan_form' => $c['email_nhan_form'] ) + $c['lien_he'];
+		$luu           = byd_dl_saved();
+		foreach ( $luu['chung'] ?? array() as $k => $v ) {
+			if ( isset( $c['lien_he'][ $k ] ) ) {
+				$c['lien_he'][ $k ] = $v;
+			} elseif ( isset( $c['mac_dinh'][ $k ] ) ) {
+				$c[ $k ] = $v;
+			}
+		}
 	}
 	return $c;
 }
@@ -21,7 +35,8 @@ function byd_dl_tokens() {
 	$home = untrailingslashit( home_url() );
 	$a    = get_template_directory_uri() . '/assets';
 	$so   = function ( $v ) {
-		return preg_replace( '/\D/', '', $v );
+		$d = preg_replace( '/\D/', '', $v );
+		return 0 === strpos( $d, '84' ) && strlen( $d ) > 10 ? '0' . substr( $d, 2 ) : $d;
 	};
 	$js   = function ( $v ) {
 		return str_replace( '/', '\\/', $v );
@@ -70,6 +85,7 @@ function byd_dl_output( $slug, $status ) {
 		nocache_headers();
 	}
 	header( 'Content-Type: text/html; charset=UTF-8' );
+	$html = byd_dl_apply_prices( $html, $slug );
 	echo strtr( $html, byd_dl_tokens() ); // phpcs:ignore -- HTML tĩnh của theme.
 	exit;
 }
